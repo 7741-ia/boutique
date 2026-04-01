@@ -1,0 +1,5 @@
+node_modules
+frontend/dist
+backend/src/data/backups
+backend/src/data/exports
+frontend/*.timestamp-*.mjs

@@ -1,0 +1,443 @@
+{
+  "users": [
+    {
+      "id": "usr-1775042345588-t7evbs",
+      "fullName": "dan",
+      "username": "bestpro",
+      "role": "seller",
+      "passwordHash": "bae64f3569479349314bb0926dc09820:81426da0342dfc28964d82f2d087fb6201260eb2b5fcf499856a4e31980068c4c201a3d84b623d2c9cc66e1cd44df172312cbd658881e00dffce550dba84cf93"
+    },
+    {
+      "id": "usr-admin",
+      "fullName": "Proprietaire Boutique",
+      "username": "admin",
+      "role": "admin",
+      "passwordHash": "getion-admin-salt:977bd5c15ece5eb497c8077a4e62b0893bf36a6e5a36c661ead770bd6c327920513fe3d1a23cbc1c818195ab1a6d37ba6af67377d00b6461a3e589d680a1d614"
+    },
+    {
+      "id": "usr-seller",
+      "fullName": "Vendeur Principal",
+      "username": "seller",
+      "role": "seller",
+      "passwordHash": "getion-seller-salt:4dbfd40f2ea36dc219b6614fe808b81d2c9b7ca69bf5cd252f8171b14c3f3133ad1a6100953015b4b4e88d6c0d6c72741b68259cd79560782d2eda9309cce458"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "sup-anker",
+      "name": "Anker Distribution",
+      "phone": "+20 100 123 4567",
+      "email": "contact@anker-distribution.test",
+      "address": "Cairo Tech Hub"
+    },
+    {
+      "id": "sup-soundcore",
+      "name": "Audio Smart Supply",
+      "phone": "+20 101 987 6543",
+      "email": "sales@audiosmart.test",
+      "address": "Nasr City"
+    }
+  ],
+  "products": [
+    {
+      "id": "prd-1775052897180-t6rhrc",
+      "createdAt": "2026-04-01T14:14:57.180Z",
+      "image": "",
+      "name": "Techno Pop 8",
+      "category": " Telephone Techno",
+      "purchasePrice": 100,
+      "salePrice": 120,
+      "stock": 310,
+      "minStock": 5,
+      "barcode": "1000",
+      "alarmSound": "ringtone-24"
+    },
+    {
+      "id": "prd-1775048186640-tsu394",
+      "createdAt": "2026-04-01T12:56:26.640Z",
+      "image": "",
+      "name": "iphone 11 pro",
+      "category": " Telephone",
+      "purchasePrice": 100,
+      "salePrice": 120,
+      "stock": 0,
+      "minStock": 5,
+      "barcode": "1234",
+      "alarmSound": "ringtone-06"
+    },
+    {
+      "id": "prd-1775044763700-h2h7ym",
+      "createdAt": "2026-04-01T11:59:23.700Z",
+      "image": "",
+      "name": "samsung s22",
+      "category": "telephone",
+      "purchasePrice": 90,
+      "salePrice": 100,
+      "stock": 14,
+      "minStock": 5,
+      "barcode": "12435",
+      "supplierId": "",
+      "alarmSound": "ringtone-03"
+    },
+    {
+      "id": "prd-chargeur-25w",
+      "name": "Chargeur USB-C 25W",
+      "category": "Chargeurs",
+      "purchasePrice": 120,
+      "salePrice": 180,
+      "stock": 13,
+      "minStock": 6,
+      "barcode": "100000000001",
+      "supplierId": "sup-anker",
+      "image": "",
+      "createdAt": "2026-04-01T08:00:00.000Z",
+      "supplier": {
+        "id": "sup-anker",
+        "name": "Anker Distribution",
+        "phone": "+20 100 123 4567",
+        "email": "contact@anker-distribution.test",
+        "address": "Cairo Tech Hub"
+      },
+      "needsRestock": false,
+      "suggestedRestock": 0
+    },
+    {
+      "id": "prd-powerbank-10k",
+      "name": "Powerbank 10000mAh",
+      "category": "Powerbanks",
+      "purchasePrice": 400,
+      "salePrice": 560,
+      "stock": 6,
+      "minStock": 5,
+      "barcode": "100000000002",
+      "supplierId": "sup-anker",
+      "image": "",
+      "createdAt": "2026-04-01T08:00:00.000Z"
+    },
+    {
+      "id": "prd-airbuds",
+      "name": "Ecouteurs Sans Fil Pro",
+      "category": "Audio",
+      "purchasePrice": 600,
+      "salePrice": 850,
+      "stock": 9,
+      "minStock": 4,
+      "barcode": "100000000003",
+      "supplierId": "sup-soundcore",
+      "image": "",
+      "createdAt": "2026-04-01T08:00:00.000Z"
+    }
+  ],
+  "sales": [
+    {
+      "id": "sal-1775052526399-f3s7ho",
+      "createdAt": "2026-04-01T14:08:46.451Z",
+      "sellerId": "usr-admin",
+      "sellerName": "Proprietaire Boutique",
+      "customerName": "Client comptoir",
+      "sellerSignature": "Proprietaire Boutique",
+      "items": [
+        {
+          "productId": "prd-1775048186640-tsu394",
+          "name": "iphone 11 pro",
+          "quantity": 2,
+          "unitPrice": 120,
+          "purchasePrice": 100
+        },
+        {
+          "productId": "prd-1775044763700-h2h7ym",
+          "name": "samsung s22",
+          "quantity": 2,
+          "unitPrice": 100,
+          "purchasePrice": 90
+        }
+      ],
+      "total": 440,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-011",
+      "invoiceUrl": "/exports/INV-20260401-011.pdf"
+    },
+    {
+      "id": "sal-1775050653096-i3orip",
+      "createdAt": "2026-04-01T13:37:33.096Z",
+      "sellerId": "usr-admin",
+      "sellerName": "Proprietaire Boutique",
+      "customerName": "Client comptoir",
+      "sellerSignature": "Proprietaire Boutique",
+      "items": [
+        {
+          "productId": "prd-1775044763700-h2h7ym",
+          "name": "samsung s22",
+          "quantity": 2,
+          "unitPrice": 100,
+          "purchasePrice": 90
+        },
+        {
+          "productId": "prd-1775048186640-tsu394",
+          "name": "iphone 11 pro",
+          "quantity": 8,
+          "unitPrice": 120,
+          "purchasePrice": 100
+        }
+      ],
+      "total": 1160,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-010",
+      "invoiceUrl": "/exports/INV-20260401-010.pdf"
+    },
+    {
+      "id": "sal-1775049441194-xax9pd",
+      "createdAt": "2026-04-01T13:17:21.194Z",
+      "sellerId": "usr-admin",
+      "sellerName": "Proprietaire Boutique",
+      "customerName": "best",
+      "sellerSignature": "king",
+      "items": [
+        {
+          "productId": "prd-1775048186640-tsu394",
+          "name": "iphone 11 pro",
+          "quantity": 3,
+          "unitPrice": 120,
+          "purchasePrice": 100
+        }
+      ],
+      "total": 360,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-009",
+      "invoiceUrl": "/exports/INV-20260401-009.pdf"
+    },
+    {
+      "id": "sal-1775049082418-4e6zhh",
+      "createdAt": "2026-04-01T13:11:22.418Z",
+      "sellerId": "usr-admin",
+      "sellerName": "Proprietaire Boutique",
+      "customerName": "Client comptoir",
+      "sellerSignature": "Proprietaire Boutique",
+      "items": [
+        {
+          "productId": "prd-1775048186640-tsu394",
+          "name": "iphone 11 pro",
+          "quantity": 16,
+          "unitPrice": 120,
+          "purchasePrice": 100
+        }
+      ],
+      "total": 1920,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-008",
+      "invoiceUrl": "/exports/INV-20260401-008.pdf"
+    },
+    {
+      "id": "sal-1775049046110-ysonh4",
+      "createdAt": "2026-04-01T13:10:46.110Z",
+      "sellerId": "usr-admin",
+      "sellerName": "Proprietaire Boutique",
+      "customerName": "daniel",
+      "sellerSignature": "nadege",
+      "items": [
+        {
+          "productId": "prd-powerbank-10k",
+          "name": "Powerbank 10000mAh",
+          "quantity": 1,
+          "unitPrice": 560,
+          "purchasePrice": 400
+        }
+      ],
+      "total": 560,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-007",
+      "invoiceUrl": "/exports/INV-20260401-007.pdf"
+    },
+    {
+      "id": "sal-1775048957579-ua8ntj",
+      "createdAt": "2026-04-01T13:09:17.579Z",
+      "sellerId": "usr-admin",
+      "sellerName": "Proprietaire Boutique",
+      "customerName": "Client comptoir",
+      "sellerSignature": "Proprietaire Boutique",
+      "items": [
+        {
+          "productId": "prd-1775048186640-tsu394",
+          "name": "iphone 11 pro",
+          "quantity": 1,
+          "unitPrice": 120,
+          "purchasePrice": 100
+        },
+        {
+          "productId": "prd-chargeur-25w",
+          "name": "Chargeur USB-C 25W",
+          "quantity": 1,
+          "unitPrice": 180,
+          "purchasePrice": 120
+        },
+        {
+          "productId": "prd-airbuds",
+          "name": "Ecouteurs Sans Fil Pro",
+          "quantity": 1,
+          "unitPrice": 850,
+          "purchasePrice": 600
+        }
+      ],
+      "total": 1150,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-006",
+      "invoiceUrl": "/exports/INV-20260401-006.pdf"
+    },
+    {
+      "id": "sal-1775047874367-wn5dxc",
+      "createdAt": "2026-04-01T12:51:14.367Z",
+      "sellerId": "usr-admin",
+      "sellerName": "Proprietaire Boutique",
+      "customerName": "Client comptoir",
+      "sellerSignature": "Proprietaire Boutique",
+      "items": [
+        {
+          "productId": "prd-1775044763700-h2h7ym",
+          "name": "samsung s22",
+          "quantity": 1,
+          "unitPrice": 100,
+          "purchasePrice": 90
+        },
+        {
+          "productId": "prd-chargeur-25w",
+          "name": "Chargeur USB-C 25W",
+          "quantity": 2,
+          "unitPrice": 180,
+          "purchasePrice": 120
+        }
+      ],
+      "total": 460,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-005",
+      "invoiceUrl": "/exports/INV-20260401-005.pdf"
+    },
+    {
+      "id": "sal-1775044809232-fufkkf",
+      "createdAt": "2026-04-01T12:00:09.232Z",
+      "sellerId": "usr-admin",
+      "sellerName": "Proprietaire Boutique",
+      "customerName": "Client comptoir",
+      "sellerSignature": "Proprietaire Boutique",
+      "items": [
+        {
+          "productId": "prd-1775044763700-h2h7ym",
+          "name": "samsung s22",
+          "quantity": 1,
+          "unitPrice": 100,
+          "purchasePrice": 90
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-004",
+      "invoiceUrl": "/exports/INV-20260401-004.pdf"
+    },
+    {
+      "id": "sal-1775044182280-nt2beq",
+      "createdAt": "2026-04-01T11:49:42.280Z",
+      "sellerId": "usr-admin",
+      "items": [
+        {
+          "productId": "prd-chargeur-25w",
+          "name": "Chargeur USB-C 25W",
+          "quantity": 1,
+          "unitPrice": 180,
+          "purchasePrice": 120
+        },
+        {
+          "productId": "prd-airbuds",
+          "name": "Ecouteurs Sans Fil Pro",
+          "quantity": 1,
+          "unitPrice": 850,
+          "purchasePrice": 600
+        }
+      ],
+      "total": 1030,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-003",
+      "invoiceUrl": "/exports/INV-20260401-003.pdf"
+    },
+    {
+      "id": "sal-1775044177450-gqzylb",
+      "createdAt": "2026-04-01T11:49:37.466Z",
+      "sellerId": "usr-admin",
+      "items": [
+        {
+          "productId": "prd-chargeur-25w",
+          "name": "Chargeur USB-C 25W",
+          "quantity": 1,
+          "unitPrice": 180,
+          "purchasePrice": 120
+        },
+        {
+          "productId": "prd-airbuds",
+          "name": "Ecouteurs Sans Fil Pro",
+          "quantity": 1,
+          "unitPrice": 850,
+          "purchasePrice": 600
+        }
+      ],
+      "total": 1030,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-002"
+    },
+    {
+      "id": "sal-001",
+      "createdAt": "2026-04-01T10:15:00.000Z",
+      "sellerId": "usr-admin",
+      "items": [
+        {
+          "productId": "prd-chargeur-25w",
+          "name": "Chargeur USB-C 25W",
+          "quantity": 2,
+          "unitPrice": 180,
+          "purchasePrice": 120
+        },
+        {
+          "productId": "prd-airbuds",
+          "name": "Ecouteurs Sans Fil Pro",
+          "quantity": 1,
+          "unitPrice": 850,
+          "purchasePrice": 600
+        }
+      ],
+      "total": 1210,
+      "paymentMethod": "cash",
+      "invoiceNumber": "INV-20260401-001"
+    }
+  ],
+  "settings": {
+    "storeName": "Getion Electronics",
+    "currency": "EGP",
+    "syncEnabled": true,
+    "thermalPrinterWidth": "80mm",
+    "autoBackup": true,
+    "alarmEnabled": true,
+    "defaultMinStock": 5,
+    "defaultAlarmSound": "ringtone-05"
+  },
+  "expenses": [
+    {
+      "id": "exp-1775052918008-2xnrs8",
+      "createdAt": "2026-04-01T14:15:18.008Z",
+      "type": "restock",
+      "productId": "prd-1775052897180-t6rhrc",
+      "productName": "Techno Pop 8",
+      "quantity": 10,
+      "unitCost": 100,
+      "totalCost": 1000,
+      "note": "Ajout de stock"
+    },
+    {
+      "id": "exp-1775050638376-s7foxr",
+      "createdAt": "2026-04-01T13:37:18.376Z",
+      "type": "restock",
+      "productId": "prd-1775048186640-tsu394",
+      "productName": "iphone 11 pro",
+      "quantity": 10,
+      "unitCost": 100,
+      "totalCost": 1000,
+      "note": "Ajout de stock"
+    }
+  ]
+}

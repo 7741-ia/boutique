@@ -1,0 +1,16 @@
+{
+  "name": "Best Power",
+  "short_name": "BestPower",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eff4ff",
+  "theme_color": "#0f5bd7",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
