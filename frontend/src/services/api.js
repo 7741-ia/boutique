@@ -17,7 +17,12 @@ async function request(path, options = {}) {
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: "Erreur reseau." }));
+    const error = await response
+      .json()
+      .catch(async () => {
+        const text = await response.text().catch(() => "");
+        return { message: text || `Erreur ${response.status}` };
+      });
     throw new Error(error.message || "Erreur reseau.");
   }
 
@@ -66,6 +71,21 @@ export const api = {
       method: "POST",
       body: JSON.stringify(payload)
     }),
+  deleteSale: (id) =>
+    request(`/sales/${id}`, {
+      method: "DELETE"
+    }),
+  generateDailyReport: async (payload = {}) => {
+    try {
+      return await request("/reports/daily", {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+    } catch (_error) {
+      const search = new URLSearchParams(payload).toString();
+      return request(`/reports/daily${search ? `?${search}` : ""}`);
+    }
+  },
   getAlerts: () => request("/alerts/stock"),
   exportSales: () => request("/sales/export/excel"),
   getSettings: () => request("/settings"),

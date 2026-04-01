@@ -144,7 +144,8 @@ select {
 .list-row,
 .total-box,
 .cart-row,
-.history-row {
+.history-row,
+.invoice-table {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -193,6 +194,53 @@ select {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.about-card,
+.contact-card {
+  display: grid;
+  gap: 18px;
+}
+
+.about-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.about-content {
+  display: grid;
+  gap: 18px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-line {
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 55%, white 45%), transparent);
+  display: grid;
+  gap: 6px;
+}
+
+.contact-line span {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.contact-line strong {
+  word-break: break-word;
 }
 
 .hero-image {
@@ -253,8 +301,16 @@ select {
   border-bottom: 1px solid var(--card-border);
 }
 
+.list-row-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
 .primary-button,
 .secondary-button,
+.danger-button,
 .qty-box button {
   border-radius: 16px;
   transition: transform 0.15s ease, opacity 0.15s ease;
@@ -262,6 +318,7 @@ select {
 
 .primary-button:hover,
 .secondary-button:hover,
+.danger-button:hover,
 .qty-box button:hover {
   transform: translateY(-1px);
 }
@@ -278,33 +335,201 @@ select {
   padding: 12px 16px;
 }
 
-.stock-row {
-  border: 1px solid var(--card-border);
-  border-radius: 22px;
-  padding: 18px;
+.danger-button {
+  background: color-mix(in srgb, var(--danger) 14%, white 86%);
+  color: var(--danger);
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
+}
+
+.stock-form-card {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 42%, white 58%), transparent 42%),
+    var(--card);
+}
+
+.stock-toggle-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--primary-soft) 52%, white 48%), transparent),
+    var(--card);
+}
+
+.stock-toggle-card .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stock-form-intro p {
+  margin: 0;
+}
+
+.stock-head {
+  margin-bottom: 16px;
+}
+
+.stock-summary-badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stock-summary-pill {
+  min-width: 118px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--primary-soft) 78%, white 22%);
   display: grid;
-  gap: 14px;
+  gap: 3px;
+}
+
+.stock-summary-pill span {
+  color: var(--text-soft);
+  font-size: 0.82rem;
+}
+
+.stock-summary-pill.warning {
+  background: color-mix(in srgb, #fff4ec 78%, white 22%);
+}
+
+.stock-row {
+  border: 1px solid color-mix(in srgb, var(--card-border) 84%, var(--primary) 16%);
+  border-radius: 26px;
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--primary-soft) 65%, transparent), transparent 32%),
+    color-mix(in srgb, var(--card) 96%, white 4%);
+  box-shadow: 0 16px 34px rgba(22, 49, 88, 0.06);
 }
 
 .stock-main {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr 1fr;
-  gap: 14px;
-  align-items: center;
+  grid-template-columns: 1.4fr 1fr 0.8fr;
+  gap: 18px;
+  align-items: stretch;
 }
 
-.stock-tags {
+.stock-product-overview,
+.stock-detail-panel,
+.stock-actions-panel,
+.restock-shell {
+  border-radius: 22px;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--card) 88%, white 12%);
+}
+
+.stock-product-overview {
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.stock-title-row {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  justify-content: flex-end;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.stock-title-row strong {
+  display: block;
+  font-size: 1.08rem;
+  margin-bottom: 4px;
+}
+
+.stock-title-row span {
+  color: var(--text-soft);
+}
+
+.stock-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stock-meta-card {
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 60%, white 40%), transparent);
+  display: grid;
+  gap: 6px;
+}
+
+.stock-meta-card span {
+  color: var(--text-soft);
+  font-size: 0.82rem;
+}
+
+.stock-meta-card strong {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.stock-detail-panel {
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.stock-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.stock-detail-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.stock-detail-row span {
+  color: var(--text-soft);
+}
+
+.stock-detail-row strong {
+  text-align: right;
+}
+
+.stock-actions-panel {
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  align-content: center;
 }
 
 .restock-panel {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
+}
+
+.restock-shell {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #fff9f5 78%, white 22%), transparent 120px),
+    color-mix(in srgb, var(--card) 92%, white 8%);
+}
+
+.restock-shell-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.restock-shell-head h4 {
+  margin: 0;
+  font-size: 1rem;
 }
 
 .sales-layout {
@@ -336,10 +561,70 @@ select {
   color: var(--primary);
 }
 
+.invoice-table-card {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.invoice-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) 110px 110px 120px;
+  align-items: center;
+  gap: 12px;
+}
+
+.invoice-table-head {
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--primary-soft) 82%, white 18%);
+  color: var(--primary-dark);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.invoice-table-row {
+  padding: 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--card) 92%, white 8%);
+}
+
+.invoice-product-cell {
+  display: grid;
+  gap: 4px;
+}
+
+.invoice-product-cell small {
+  color: var(--text-soft);
+}
+
 .invoice-card {
   position: sticky;
   top: 24px;
   height: fit-content;
+  display: grid;
+  gap: 14px;
+}
+
+.payment-method-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.payment-method-button {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--primary-soft) 65%, white 35%);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+}
+
+.payment-method-button.active {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
 }
 
 .qty-box {
@@ -397,6 +682,60 @@ select {
   gap: 10px;
 }
 
+.history-controls {
+  align-items: center;
+}
+
+.history-table-card {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.history-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.7fr) 120px 120px 120px;
+  gap: 16px;
+  align-items: center;
+}
+
+.history-table-head {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--primary-soft) 82%, white 18%);
+  color: var(--primary-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.history-table-row {
+  padding: 16px;
+  border-radius: 22px;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--card) 92%, white 8%);
+}
+
+.history-cell-stack {
+  display: grid;
+  gap: 4px;
+}
+
+.history-cell-stack small {
+  color: var(--text-soft);
+}
+
+.alarm-action-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.alarm-action-row .secondary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .tag {
   padding: 7px 12px;
   border-radius: 999px;
@@ -411,6 +750,11 @@ select {
 .tag.ok {
   background: color-mix(in srgb, var(--success) 14%, transparent);
   color: var(--success);
+}
+
+.tag.credit {
+  background: color-mix(in srgb, #d89b19 16%, transparent);
+  color: #9f6a00;
 }
 
 .info-badge {
@@ -457,7 +801,9 @@ select {
   .two-panels,
   .login-card,
   .restock-panel,
-  .stock-main {
+  .stock-main,
+  .stock-meta-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
@@ -496,12 +842,35 @@ select {
 
   .topbar,
   .history-row,
-  .section-head {
+  .section-head,
+  .invoice-table,
+  .history-table {
     flex-direction: column;
     align-items: flex-start;
   }
 
   .currency-grid {
     grid-template-columns: 1fr;
+  }
+
+  .invoice-table,
+  .history-table,
+  .payment-method-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .stock-title-row,
+  .stock-detail-row,
+  .restock-shell-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-controls {
+    width: 100%;
+  }
+
+  .list-row-meta {
+    align-items: flex-start;
   }
 }

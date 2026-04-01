@@ -1,11 +1,16 @@
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open("getion-cache-v1").then((cache) => cache.addAll(["/"])));
+  event.waitUntil(self.skipWaiting());
 });
 
-self.addEventListener("fetch", (event) => {
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).catch(() => cached);
-    })
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((key) => caches.delete(key)));
+      const registrations = await self.registration.unregister();
+      const clients = await self.clients.matchAll({ type: "window" });
+      await Promise.all(clients.map((client) => client.navigate(client.url)));
+      return registrations;
+    })()
   );
 });

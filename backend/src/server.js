@@ -5,7 +5,7 @@ import path from "path";
 import multer from "multer";
 import { fileURLToPath } from "url";
 import { createToken, requireAuth, requireRole } from "./middleware/auth.js";
-import { createInvoicePdf, exportSalesExcel } from "./services/invoice.js";
+import { createDailyReportPdf, createInvoicePdf, exportSalesExcel } from "./services/invoice.js";
 import { hashPassword, verifyPassword } from "./services/password.js";
 import { generateId, readDb, writeDb } from "./services/store.js";
 
@@ -49,6 +49,7 @@ function normalizeDb(db) {
   db.settings.alarmEnabled ??= true;
   db.settings.defaultMinStock ??= 5;
   db.settings.defaultAlarmSound ||= "ringtone-01";
+  db.settings.currentWorkDate ||= getDateKey(new Date());
   return db;
 }
 
@@ -73,7 +74,36 @@ function getCdfValue(record, fallbackField = "total", rate = 2850) {
 }
 
 function getDateKey(value) {
-  return new Date(value).toISOString().slice(0, 10);
+  return new Intl.DateTimeFormat("en-CA").format(new Date(value));
+}
+
+function buildDailyReport(db, reportDate) {
+  const targetDate = reportDate || getDateKey(new Date());
+  const sales = db.sales
+    .filter((sale) => getDateKey(sale.createdAt) === targetDate)
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+  const expenses = db.expenses
+    .filter((expense) => getDateKey(expense.createdAt) === targetDate)
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+  const revenueUsd = sales.reduce((sum, sale) => sum + getUsdValue(sale), 0);
+  const revenueCdf = sales.reduce((sum, sale) => sum + getCdfValue(sale, "total", db.settings.defaultExchangeRate), 0);
+  const expensesUsd = expenses.reduce((sum, expense) => sum + getUsdValue(expense, "totalCost"), 0);
+  const expensesCdf = expenses.reduce((sum, expense) => sum + getCdfValue(expense, "totalCost", db.settings.defaultExchangeRate), 0);
+
+  return {
+    reportDate: targetDate,
+    sales,
+    expenses,
+    salesCount: sales.length,
+    itemsSold: sales.reduce((sum, sale) => sum + sale.items.reduce((count, item) => count + Number(item.quantity || 0), 0), 0),
+    revenueUsd,
+    revenueCdf,
+    expensesUsd,
+    expensesCdf,
+    netUsd: revenueUsd - expensesUsd,
+    netCdf: revenueCdf - expensesCdf
+  };
 }
 
 app.get("/api/health", (_req, res) => {
@@ -124,7 +154,7 @@ app.get("/api/bootstrap", requireAuth, (req, res) => {
 
 app.get("/api/dashboard", requireAuth, (_req, res) => {
   const db = normalizeDb(readDb());
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getDateKey(new Date());
   const salesToday = db.sales.filter((sale) => getDateKey(sale.createdAt) === today);
   const expensesToday = db.expenses.filter((expense) => getDateKey(expense.createdAt) === today);
   const revenueTodayUsd = salesToday.reduce((sum, sale) => sum + getUsdValue(sale), 0);
@@ -197,7 +227,7 @@ app.put("/api/products/:id", requireAuth, requireRole("admin"), (req, res) => {
   res.json(db.products[index]);
 });
 
-app.delete("/api/products/:id", requireAuth, requireRole("admin"), (req, res) => {
+app.delete("/api/products/:id", requireAuth, requireRole("admin", "seller"), (req, res) => {
   const db = normalizeDb(readDb());
   db.products = db.products.filter((product) => product.id !== req.params.id);
   writeDb(db);
@@ -325,6 +355,33 @@ app.post("/api/sales", requireAuth, (req, res, next) => {
     .catch(next);
 });
 
+app.delete("/api/sales/:id", requireAuth, requireRole("admin", "seller"), (req, res) => {
+  const db = normalizeDb(readDb());
+  const saleIndex = db.sales.findIndex((sale) => sale.id === req.params.id);
+  if (saleIndex === -1) {
+    return res.status(404).json({ message: "Facture introuvable." });
+  }
+
+  const sale = db.sales[saleIndex];
+  sale.items.forEach((item) => {
+    const product = db.products.find((entry) => entry.id === item.productId);
+    if (product) {
+      product.stock += Number(item.quantity || 0);
+    }
+  });
+
+  if (sale.invoiceUrl) {
+    const filePath = path.resolve(__dirname, `.${sale.invoiceUrl}`);
+    if (fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+  }
+
+  db.sales.splice(saleIndex, 1);
+  writeDb(db);
+  res.status(204).send();
+});
+
 app.get("/api/sales/export/excel", requireAuth, async (_req, res, next) => {
   try {
     const db = normalizeDb(readDb());
@@ -334,6 +391,23 @@ app.get("/api/sales/export/excel", requireAuth, async (_req, res, next) => {
     next(error);
   }
 });
+
+async function handleDailyReport(req, res, next) {
+  try {
+    const db = normalizeDb(readDb());
+    const report = buildDailyReport(db, req.body?.date || req.query?.date);
+    const file = await createDailyReportPdf(report, db.settings);
+    res.json({
+      ...file,
+      report
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+app.post("/api/reports/daily", requireAuth, handleDailyReport);
+app.get("/api/reports/daily", requireAuth, handleDailyReport);
 
 app.get("/api/alerts/stock", requireAuth, (_req, res) => {
   const db = normalizeDb(readDb());
@@ -383,8 +457,7 @@ app.post("/api/products/:id/restock", requireAuth, requireRole("admin"), (req, r
     totalUsd: quantity * unitCostUsd,
     totalCdf: Math.round(quantity * unitCostUsd * exchangeRate),
     currency,
-    exchangeRate,
-    note: req.body.note || "Reapprovisionnement stock"
+    exchangeRate
   };
 
   db.expenses.unshift(expense);
